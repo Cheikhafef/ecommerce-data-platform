@@ -1,618 +1,198 @@
-\# E-Commerce Data Platform
+# 🛒 E-Commerce Data Platform
 
+**Plateforme de Data Engineering de bout en bout avec Databricks, PySpark, dbt et Power BI.**
 
+---
 
-\## Présentation du projet
+## 📌 Présentation du projet
 
+**E-Commerce Data Platform** est un projet de Data Engineering réalisé à partir du jeu de données public [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce).
 
+L'objectif est de concevoir une plateforme de données permettant de collecter, nettoyer, transformer, tester et analyser des données e-commerce afin de produire des indicateurs métiers exploitables dans Power BI.
 
-\*\*E-Commerce Data Platform\*\* est un projet de Data Engineering réalisé à partir du jeu de données public Olist, qui contient des données relatives aux commandes, aux clients, aux produits, aux vendeurs et aux paiements d'une plateforme e-commerce brésilienne.
+Le projet repose sur une architecture **Medallion (Bronze, Silver, Gold)** avec deux parcours de transformation à partir de la couche Silver :
 
+* Une branche analytique Gold construite avec PySpark.
+* Une branche de modélisation dbt destinée à alimenter Power BI.
 
+## 🎯 Objectifs
 
-L'objectif est de concevoir une plateforme de données permettant de collecter, nettoyer, transformer, tester et analyser les données, jusqu'à leur exploitation dans un tableau de bord Power BI.
+* Ingérer des données issues de fichiers CSV.
+* Mettre en place une architecture Medallion.
+* Nettoyer et transformer les données avec PySpark.
+* Contrôler la qualité et la cohérence des données.
+* Construire des modèles analytiques avec dbt et SQL.
+* Créer des indicateurs de performance commerciale.
+* Visualiser les résultats dans Power BI.
 
+## 🏗️ Architecture technique
 
+Le projet suit une architecture en plusieurs étapes :
 
-Ce projet met en œuvre une architecture de données inspirée du modèle \*\*Medallion (Bronze, Silver, Gold)\*\*, avec des transformations PySpark et dbt.
+```mermaid
+flowchart TD
+    A["Données sources Olist<br/>9 fichiers CSV"] --> B["Databricks"]
+    B --> C["Bronze<br/>9 tables Delta"]
+    C --> D["Silver<br/>9 tables nettoyées"]
 
+    D --> E["Gold - PySpark<br/>7 tables analytiques"]
+    D --> F["dbt Core<br/>9 Staging + 2 Intermediate + 6 Marts"]
+    F --> G["Power BI<br/>Dashboard analytique"]
 
-
-\## Architecture du projet
-
-
-
-```text
-
-&#x20;                DONNÉES SOURCES OLIST
-
-&#x20;                      9 fichiers CSV
-
-&#x20;                           |
-
-&#x20;                           v
-
-&#x20;                      DATABRICKS
-
-&#x20;                           |
-
-&#x20;                           v
-
-&#x20;                    BRONZE - DELTA
-
-&#x20;                    9 tables brutes
-
-&#x20;                           |
-
-&#x20;                           v
-
-&#x20;                   SILVER - PYSPARK
-
-&#x20;                 9 tables nettoyées
-
-&#x20;                           |
-
-&#x20;                +----------+----------+
-
-&#x20;                |                     |
-
-&#x20;                v                     v
-
-&#x20;          GOLD - PYSPARK           dbt CORE
-
-&#x20;           7 tables             9 modèles staging
-
-&#x20;        d'agrégation            2 intermédiaires
-
-&#x20;                                     |
-
-&#x20;                                     v
-
-&#x20;                                 6 MARTS
-
-&#x20;                                     |
-
-&#x20;                                     v
-
-&#x20;                                 POWER BI
-
-&#x20;                              Tableau de bord
-
+    style A fill:#e8f0fe,stroke:#4285f4,color:#000
+    style B fill:#e8f0fe,stroke:#4285f4,color:#000
+    style C fill:#cd7f32,stroke:#8b4513,color:#fff
+    style D fill:#c0c0c0,stroke:#666,color:#000
+    style E fill:#ffd700,stroke:#b8860b,color:#000
+    style F fill:#d6eaff,stroke:#4285f4,color:#000
+    style G fill:#e8d5f5,stroke:#8e44ad,color:#000
 ```
 
+## 🧰 Technologies utilisées
 
+| Technologie   | Utilisation                         |
+| :------------ | :---------------------------------- |
+| Python        | Traitement des données              |
+| PySpark       | Ingestion et transformation         |
+| Databricks    | Environnement de traitement         |
+| Delta Lake    | Stockage des tables                 |
+| Unity Catalog | Organisation et gestion des données |
+| SQL           | Requêtes et transformations         |
+| dbt Core      | Modélisation analytique et tests    |
+| Power BI      | Visualisation et reporting          |
+| Git / GitHub  | Gestion de versions et portfolio    |
 
-Les couches Gold et dbt sont deux branches distinctes construites à partir des tables Silver.
+## 🗂️ Organisation des données
 
+### 1. Bronze — Données brutes
 
+Ingestion des 9 fichiers CSV Olist dans Databricks et création de tables au format Delta.
 
-Les tables Gold sont produites avec PySpark. Les modèles dbt utilisent directement les tables Silver comme sources. Le tableau de bord Power BI exploite les six modèles finaux produits par dbt.
+Cette couche conserve les données sources afin de garantir la traçabilité des traitements.
 
+### 2. Silver — Données nettoyées
 
+Préparation des données avec PySpark :
 
-\## Technologies utilisées
+* Nettoyage des champs textuels.
+* Gestion des valeurs manquantes.
+* Suppression des doublons exacts lorsque cela est pertinent.
+* Conversion et harmonisation des types.
+* Vérification des clés et de la cohérence des données.
 
+La couche Silver contient 9 tables nettoyées et préparées pour les transformations analytiques.
 
+### 3. Gold — Données analytiques
 
-| Technologie    | Utilisation                             |
+Création de 7 tables agrégées avec PySpark :
 
-| -------------- | --------------------------------------- |
+| Table                       | Contenu                      |
+| :-------------------------- | :--------------------------- |
+| `gold_sales`                | Données de ventes            |
+| `gold_sales_by_category`    | Ventes par catégorie         |
+| `gold_sales_by_month`       | Ventes mensuelles            |
+| `gold_sales_by_state`       | Ventes par État              |
+| `gold_sales_by_payment`     | Ventes par moyen de paiement |
+| `gold_reviews`              | Analyse des avis clients     |
+| `gold_delivery_performance` | Performance des livraisons   |
 
-| Python         | Langage de programmation                |
+## ⚙️ Modélisation analytique avec dbt
 
-| PySpark        | Ingestion et transformation des données |
+La branche dbt exploite les données Silver pour construire les modèles destinés à l'analyse.
 
-| Databricks     | Plateforme de traitement des données    |
+Elle est organisée en trois niveaux :
 
-| Delta Lake     | Stockage des tables                     |
+* **Staging** : préparation des tables sources.
+* **Intermediate** : enrichissement des données par jointures et transformations.
+* **Marts** : création des tables finales destinées à l'analyse.
 
-| Unity Catalog  | Organisation et gestion des données     |
+### Résultats dbt
 
-| SQL            | Requêtes et transformations             |
+| Niveau       | Nombre de modèles |
+| :----------- | ----------------: |
+| Staging      |                 9 |
+| Intermediate |                 2 |
+| Marts        |                 6 |
+| **Total**    |            **17** |
 
-| dbt Core       | Modélisation et tests des données       |
+**Qualité des données : 68 tests dbt réussis, sans erreur ni avertissement.**
 
-| dbt-databricks | Connexion entre dbt et Databricks       |
+Les tests contrôlent notamment l'unicité, la présence des valeurs obligatoires et l'intégrité des données.
 
-| Power BI       | Visualisation et analyse                |
+## ⭐ Modèle analytique
 
-| Git / GitHub   | Gestion du code source                  |
+Le modèle final comporte deux tables de faits et quatre dimensions.
 
+### Tables de faits
 
+| Modèle            | Description                                    |
+| :---------------- | :--------------------------------------------- |
+| `fct_orders`      | Informations et indicateurs au niveau commande |
+| `fct_order_items` | Informations au niveau ligne de commande       |
 
-\## Pipeline de données
+### Tables de dimensions
 
+| Modèle          | Description           |
+| :-------------- | :-------------------- |
+| `dim_customers` | Informations clients  |
+| `dim_products`  | Informations produits |
+| `dim_sellers`   | Informations vendeurs |
+| `dim_date`      | Dimension calendrier  |
 
+## 📊 Dashboard Power BI
 
-\### 1. Bronze – Ingestion
+Le tableau de bord Power BI exploite les six modèles dbt pour analyser les performances commerciales.
 
+### Indicateurs clés
 
+* Chiffre d'affaires.
+* Nombre total de commandes.
+* Panier moyen.
+* Frais de livraison.
+* Montant total des commandes.
 
-Les neuf fichiers CSV du dataset Olist sont chargés dans Databricks et enregistrés sous forme de tables Delta.
+### Analyses commerciales
 
+* Évolution mensuelle du chiffre d'affaires.
+* Chiffre d'affaires par catégorie de produits.
+* Répartition des commandes par statut.
+* Chiffre d'affaires par État.
 
+Les indicateurs financiers sont exprimés en réal brésilien (R$).
 
-Cette couche conserve les données brutes pour constituer la première étape du pipeline.
+## 📈 Résultats clés du projet
 
+| Indicateur                  |         Résultat |
+| :-------------------------- | ---------------: |
+| Tables Bronze               |                9 |
+| Tables Silver               |                9 |
+| Tables Gold                 |                7 |
+| Modèles dbt                 |               17 |
+| Tests dbt réussis           |               68 |
+| Commandes dans `fct_orders` |           99 441 |
+| Lignes de commande          |          112 650 |
+| Chiffre d'affaires produits | 13 591 643,70 R$ |
+| Frais de livraison          |  2 251 909,54 R$ |
+| Montant total des commandes | 15 843 553,24 R$ |
 
+> **Note :** le chiffre d'affaires correspond au montant des produits. Le montant total des commandes inclut également les frais de livraison.
 
-\*\*Résultat : 9 tables Bronze.\*\*
+## 📂 Sources des données
 
+Le projet utilise le jeu de données public **Brazilian E-Commerce Public Dataset by Olist**, disponible sur Kaggle.
 
+Les données couvrent notamment :
 
-\### 2. Silver – Nettoyage et qualité
+* Les commandes.
+* Les clients.
+* Les produits.
+* Les vendeurs.
+* Les paiements.
+* Les avis clients.
+* Les informations de livraison.
 
+## 🚀 Conclusion
 
+Ce projet met en pratique les principales étapes d'un pipeline de Data Engineering, de l'ingestion des données jusqu'à leur exploitation analytique.
 
-Les données sont nettoyées et préparées avec PySpark.
-
-
-
-Principales opérations réalisées :
-
-
-
-\* Normalisation des chaînes de caractères.
-
-\* Harmonisation des formats de dates et timestamps.
-
-\* Conversion des types numériques.
-
-\* Nettoyage des identifiants.
-
-\* Suppression des doublons exacts dans les données géographiques.
-
-\* Vérification des clés et de la cohérence des données.
-
-\* Conservation des valeurs NULL lorsqu'elles représentent une information manquante pertinente.
-
-
-
-Exemple : les dates de livraison absentes sont conservées lorsqu'une commande n'a pas encore été livrée.
-
-
-
-Pour la table géographique, 261 831 doublons exacts ont été éliminés, permettant de passer de 1 000 163 à 738 332 lignes.
-
-
-
-\*\*Résultat : 9 tables Silver nettoyées.\*\*
-
-
-
-\### 3. Gold – Agrégations analytiques avec PySpark
-
-
-
-Les données Silver sont exploitées pour construire sept tables analytiques :
-
-
-
-| Table                     | Description                               |
-
-| ------------------------- | ----------------------------------------- |
-
-| gold\_sales                | Indicateurs de ventes par commande        |
-
-| gold\_sales\_by\_category    | Ventes par catégorie de produits          |
-
-| gold\_sales\_by\_month       | Évolution mensuelle des ventes            |
-
-| gold\_sales\_by\_state       | Ventes par État                           |
-
-| gold\_sales\_by\_payment     | Répartition par moyen de paiement         |
-
-| gold\_reviews              | Répartition des notes clients             |
-
-| gold\_delivery\_performance | Indicateurs de performance des livraisons |
-
-
-
-\*\*Résultat : 7 tables Gold.\*\*
-
-
-
-\### 4. Modélisation analytique avec dbt
-
-
-
-dbt Core est utilisé pour construire une couche de modélisation analytique directement à partir des tables Silver.
-
-
-
-Le projet dbt est organisé en trois niveaux :
-
-
-
-\*\*Staging – 9 modèles\*\*
-
-
-
-Préparation et sélection des données sources.
-
-
-
-\*\*Intermediate – 2 modèles\*\*
-
-
-
-Enrichissement des commandes et des lignes de commande grâce aux jointures entre les différentes tables.
-
-
-
-\*\*Marts – 6 modèles\*\*
-
-
-
-| Modèle          | Description                             |
-
-| --------------- | --------------------------------------- |
-
-| fct\_orders      | Indicateurs au niveau commande          |
-
-| fct\_order\_items | Indicateurs au niveau ligne de commande |
-
-| dim\_customers   | Dimension clients                       |
-
-| dim\_products    | Dimension produits                      |
-
-| dim\_sellers     | Dimension vendeurs                      |
-
-| dim\_date        | Dimension calendrier                    |
-
-
-
-Les modèles finaux sont matérialisés sous forme de tables dans Databricks et exploités par Power BI.
-
-
-
-\*\*Résultat : 17 modèles dbt.\*\*
-
-
-
-\### 5. Tests et qualité des données avec dbt
-
-
-
-Des tests automatisés sont utilisés pour contrôler la qualité des modèles.
-
-
-
-Contrôles réalisés :
-
-
-
-\* Unicité des identifiants.
-
-\* Absence de valeurs NULL sur les champs obligatoires.
-
-\* Vérification des clés composites.
-
-\* Contrôle de la structure des modèles.
-
-\* Vérification de l'intégrité des données transformées.
-
-
-
-Un test personnalisé vérifie notamment l'unicité de la combinaison `order\_id` et `order\_item\_id` dans la table des lignes de commande.
-
-
-
-\*\*Résultat de l'exécution complète :\*\*
-
-
-
-\* 68 tests réussis.
-
-\* 0 avertissement.
-
-\* 0 erreur.
-
-
-
-\## Tableau de bord Power BI
-
-
-
-Un tableau de bord Power BI a été réalisé à partir des six modèles dbt.
-
-
-
-Il comporte deux pages :
-
-
-
-\### Vue globale
-
-
-
-Présentation des principaux indicateurs :
-
-
-
-\* Chiffre d'affaires.
-
-\* Nombre total de commandes.
-
-\* Panier moyen.
-
-\* Frais de livraison.
-
-\* Montant total des commandes.
-
-
-
-\### Analyse des ventes
-
-
-
-Visualisations permettant d'explorer :
-
-
-
-\* L'évolution mensuelle du chiffre d'affaires.
-
-\* Le chiffre d'affaires par catégorie de produits.
-
-\* La répartition des commandes par statut.
-
-\* Le chiffre d'affaires par État.
-
-
-
-Un filtre par année permet de consulter les données selon la période sélectionnée.
-
-
-
-\## Résultats du projet
-
-
-
-Le pipeline permet d'exploiter les données Olist et de produire les indicateurs suivants :
-
-
-
-| Indicateur                         |         Résultat |
-
-| ---------------------------------- | ---------------: |
-
-| Commandes dans fct\_orders          |           99 441 |
-
-| Lignes de commande                 |          112 650 |
-
-| Clients uniques                    |           96 096 |
-
-| Produits                           |           32 951 |
-
-| Vendeurs                           |            3 095 |
-
-| Jours dans la dimension calendrier |              760 |
-
-| Chiffre d'affaires produits        | 13 591 643,70 R$ |
-
-| Frais de livraison                 |  2 251 909,54 R$ |
-
-| Montant total avec livraison       | 15 843 553,24 R$ |
-
-| Panier moyen, livraison incluse    |        159,30 R$ |
-
-
-
-Le chiffre d'affaires correspond ici à la somme des prix des produits. Le montant total inclut également les frais de livraison.
-
-
-
-\## Structure du dépôt
-
-
-
-```text
-
-ecommerce-data-platform/
-
-│
-
-├── dbt\_ecommerce/
-
-│   ├── analyses/
-
-│   ├── macros/
-
-│   ├── models/
-
-│   │   ├── staging/
-
-│   │   ├── intermediate/
-
-│   │   └── marts/
-
-│   ├── seeds/
-
-│   ├── snapshots/
-
-│   ├── tests/
-
-│   │   └── unique\_order\_items.sql
-
-│   ├── dbt\_project.yml
-
-│   └── README.md
-
-│
-
-└── README.md
-
-```
-
-
-
-Les dossiers générés automatiquement par dbt (`target` et `logs`) ainsi que l'environnement virtuel Python (`.venv`) ne sont pas inclus dans cette présentation.
-
-
-
-\## Installation et exécution de dbt
-
-
-
-\### Prérequis
-
-
-
-\* Python 3.11
-
-\* Databricks avec accès aux tables Silver
-
-\* Un SQL Warehouse Databricks
-
-\* dbt Core 1.12.8
-
-\* dbt-databricks 1.13.2
-
-
-
-\### Création de l'environnement Python
-
-
-
-Depuis la racine du projet :
-
-
-
-```powershell
-
-python -m venv .venv
-
-.\\.venv\\Scripts\\Activate.ps1
-
-```
-
-
-
-Installation des dépendances :
-
-
-
-```powershell
-
-pip install dbt-core==1.12.8 dbt-databricks==1.13.2
-
-```
-
-
-
-\### Configuration Databricks
-
-
-
-Configurer le profil dbt dans :
-
-
-
-```text
-
-\~/.dbt/profiles.yml
-
-```
-
-
-
-Le profil doit contenir les informations de connexion Databricks : catalogue, schéma, hostname, HTTP path et jeton d'accès.
-
-
-
-Le jeton doit être fourni via une variable d'environnement `DATABRICKS\_TOKEN`. Il ne doit jamais être publié dans le dépôt GitHub.
-
-
-
-\### Exécution
-
-
-
-Se placer dans le dossier dbt :
-
-
-
-```powershell
-
-cd dbt\_ecommerce
-
-```
-
-
-
-Vérifier la connexion :
-
-
-
-```powershell
-
-dbt debug
-
-```
-
-
-
-Exécuter les modèles :
-
-
-
-```powershell
-
-dbt run
-
-```
-
-
-
-Lancer les tests :
-
-
-
-```powershell
-
-dbt test
-
-```
-
-
-
-\## Limites et perspectives d'amélioration
-
-
-
-Ce projet constitue une réalisation de portfolio sur un jeu de données public et statique.
-
-
-
-Des évolutions possibles :
-
-
-
-\* Automatiser l'exécution du pipeline avec Airflow.
-
-\* Mettre en place une intégration continue avec GitHub Actions.
-
-\* Ajouter une ingestion incrémentale des nouvelles données.
-
-\* Renforcer le monitoring et le suivi de la qualité des données.
-
-\* Ajouter des indicateurs analytiques supplémentaires.
-
-
-
-\## Source des données
-
-
-
-Dataset utilisé : \*\*Brazilian E-Commerce Public Dataset by Olist\*\*.
-
-
-
-Source : Kaggle.
-
-
-
-Projet réalisé dans le cadre de la mise en pratique de compétences en Data Engineering, traitement de données, modélisation analytique et Business Intelligence.
-
-
-
+Il illustre l'utilisation combinée de **PySpark, Databricks, Delta Lake, SQL, dbt et Power BI** pour construire une plateforme de données structurée, contrôlée et orientée vers les besoins métiers.
