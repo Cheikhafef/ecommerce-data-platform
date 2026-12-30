@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: "Dimension clients contenant une ligne par client unique."
+
+    columns:
+      - name: customer_unique_id
+        description: "Identifiant métier unique du client."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_city
+        description: "Ville du client."
+        data_tests:
+          - not_null
+
+      - name: customer_state
+        description: "État brésilien du client."
+        data_tests:
+          - not_null

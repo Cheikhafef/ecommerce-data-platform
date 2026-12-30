@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: stg_category_translation
+    description: "Vue de staging des traductions des catégories de produits."
+
+    columns:
+      - name: product_category_name
+        description: "Nom original de la catégorie."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: product_category_name_english
+        description: "Nom anglais de la catégorie."
+        data_tests:
+          - not_null

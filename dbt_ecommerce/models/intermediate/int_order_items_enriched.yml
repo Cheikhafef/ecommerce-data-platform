@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: int_order_items_enriched
+    description: "Articles commandés enrichis avec les informations des produits, catégories et vendeurs."
+
+    columns:
+      - name: order_id
+        description: "Identifiant de la commande."
+        data_tests:
+          - not_null
+
+      - name: order_item_id
+        description: "Numéro de l'article dans la commande."
+        data_tests:
+          - not_null
+
+      - name: product_id
+        description: "Identifiant du produit."
+        data_tests:
+          - not_null
+
+      - name: seller_id
+        description: "Identifiant du vendeur."
+        data_tests:
+          - not_null

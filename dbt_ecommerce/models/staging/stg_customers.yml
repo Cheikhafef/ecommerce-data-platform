@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: "Vue de staging des clients issue de la couche Silver."
+
+    columns:
+      - name: customer_id
+        description: "Identifiant unique du client."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_unique_id
+        description: "Identifiant unique permettant d'identifier le client."
+
+        data_tests:
+          - not_null
+
+      - name: customer_state
+        description: "État brésilien du client."
+        data_tests:
+          - not_null

@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: stg_order_reviews
+    description: "Vue de staging des avis clients issue de la couche Silver."
+
+    columns:
+      - name: review_id
+        description: "Identifiant de l'avis."
+        data_tests:
+          - not_null
+
+      - name: order_id
+        description: "Identifiant de la commande concernée."
+        data_tests:
+          - not_null
+
+      - name: review_score
+        description: "Note attribuée par le client."
+        data_tests:
+          - not_null

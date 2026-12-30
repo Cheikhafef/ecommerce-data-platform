@@ -1,0 +1,30 @@
+# Environnement Python
+
+.venv/
+venv/
+**pycache**/
+*.pyc
+
+# dbt
+
+dbt_ecommerce/target/
+dbt_ecommerce/logs/
+dbt_ecommerce/dbt_packages/
+
+# Logs
+
+logs/
+*.log
+
+# Fichiers locaux et secrets
+
+.env
+.env.*
+!.env.example
+*.token
+
+# Fichiers temporaires
+
+arborescence.txt
+.DS_Store
+Thumbs.db

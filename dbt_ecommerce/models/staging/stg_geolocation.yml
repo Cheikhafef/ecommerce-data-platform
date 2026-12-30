@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: stg_geolocation
+    description: "Vue de staging des données géographiques issues de la couche Silver."
+
+    columns:
+      - name: geolocation_zip_code_prefix
+        description: "Préfixe du code postal."
+        data_tests:
+          - not_null
+
+      - name: geolocation_lat
+        description: "Latitude géographique."
+        data_tests:
+          - not_null
+
+      - name: geolocation_lng
+        description: "Longitude géographique."
+        data_tests:
+          - not_null
+
+      - name: geolocation_state
+        description: "État brésilien."
+        data_tests:
+          - not_null

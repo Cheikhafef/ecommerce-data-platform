@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: stg_order_payments
+    description: "Vue de staging des paiements issue de la couche Silver."
+
+    columns:
+      - name: order_id
+        description: "Identifiant de la commande."
+        data_tests:
+          - not_null
+
+      - name: payment_sequential
+        description: "Numéro séquentiel du paiement dans la commande."
+        data_tests:
+          - not_null
+
+      - name: payment_type
+        description: "Type de moyen de paiement."
+        data_tests:
+          - not_null
+
+      - name: payment_value
+        description: "Montant du paiement."
+        data_tests:
+          - not_null

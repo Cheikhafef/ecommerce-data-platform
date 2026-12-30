@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: stg_sellers
+    description: "Vue de staging des vendeurs issue de la couche Silver."
+
+    columns:
+      - name: seller_id
+        description: "Identifiant unique du vendeur."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: seller_state
+        description: "État brésilien du vendeur."
+        data_tests:
+          - not_null
+
+      - name: seller_city
+        description: "Ville du vendeur."
+        data_tests:
+          - not_null

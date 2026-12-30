@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: dim_sellers
+    description: "Dimension vendeurs contenant une ligne par vendeur et ses informations géographiques."
+
+    columns:
+      - name: seller_id
+        description: "Identifiant unique du vendeur."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: seller_zip_code_prefix
+        description: "Préfixe du code postal du vendeur."
+        data_tests:
+          - not_null
+
+      - name: seller_city
+        description: "Ville du vendeur."
+        data_tests:
+          - not_null
+
+      - name: seller_state
+        description: "État brésilien du vendeur."
+        data_tests:
+          - not_null

@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: dim_products
+    description: "Dimension produits contenant une ligne par produit avec ses caractéristiques et sa catégorie."
+
+    columns:
+      - name: product_id
+        description: "Identifiant unique du produit."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: product_category_name
+        description: "Catégorie du produit en portugais. Peut être NULL."
+      
+      - name: product_weight_g
+        description: "Poids du produit en grammes. Peut être NULL."
+
+      - name: product_length_cm
+        description: "Longueur du produit en centimètres."
+
+      - name: product_height_cm
+        description: "Hauteur du produit en centimètres."
+
+      - name: product_width_cm
+        description: "Largeur du produit en centimètres."

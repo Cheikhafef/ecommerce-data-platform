@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: stg_order_items
+    description: "Vue de staging des articles commandés issue de la couche Silver."
+
+    columns:
+      - name: order_id
+        description: "Identifiant de la commande."
+        data_tests:
+          - not_null
+
+      - name: order_item_id
+        description: "Numéro de l'article dans la commande."
+        data_tests:
+          - not_null
+
+      - name: product_id
+        description: "Identifiant du produit associé."
+        data_tests:
+          - not_null
+
+      - name: seller_id
+        description: "Identifiant du vendeur."
+        data_tests:
+          - not_null

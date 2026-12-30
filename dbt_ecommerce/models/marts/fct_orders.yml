@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: "Table de faits contenant une ligne par commande, enrichie avec les indicateurs commerciaux et les délais de livraison."
+
+    columns:
+      - name: order_id
+        description: "Identifiant unique de la commande."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+        description: "Identifiant du client."
+        data_tests:
+          - not_null
+
+      - name: order_status
+        description: "Statut de la commande."
+        data_tests:
+          - not_null
+
+      - name: total_items
+        description: "Nombre d'articles dans la commande."
+        data_tests:
+          - not_null
+
+      - name: total_revenue
+        description: "Montant total des articles hors livraison."
+        data_tests:
+          - not_null
+
+      - name: total_freight
+        description: "Montant total des frais de livraison."
+        data_tests:
+          - not_null
+
+      - name: total_amount
+        description: "Montant total des articles et des frais de livraison."
+        data_tests:
+          - not_null
+
+      - name: delivery_days
+        description: "Délai entre l'achat et la livraison au client, en jours calendaires."

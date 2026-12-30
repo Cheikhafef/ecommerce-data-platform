@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: stg_products
+    description: "Vue de staging des produits issue de la couche Silver."
+
+    columns:
+      - name: product_id
+        description: "Identifiant unique du produit."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: product_category_name
+        description: "Catégorie du produit, potentiellement manquante dans la source."
